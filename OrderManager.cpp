@@ -2,7 +2,11 @@
 #include <stdexcept>
 #include "StringUtils.h"
 
-OrderManager::OrderManager(int maxOrders): turnover_(0), maxOrders_(maxOrders), activeOrders_(0) {
+OrderManager::OrderManager(int maxOrders, std::shared_ptr<ILogger> logger)
+    : turnover_(0), maxOrders_(maxOrders), activeOrders_(0), logger_(std::move(logger)) {
+    if (!logger_) {
+        throw std::invalid_argument("Логгер не задан");
+    }
     if (maxOrders_ <= 0) {
         throw std::invalid_argument("maxOrders must be greater than 0");
     }
@@ -101,6 +105,11 @@ void OrderManager::onOrderEvent(const OrderEvent& event) {
     auto order = findOrder(event.orderId);
     if (!order) {
         return;
+    }
+    std::string text = "Заказ №" + std::to_string(event.orderId) + ": статус изменён "
+    + orderStatusToString(event.oldStatus) + " -> " + orderStatusToString(event.newStatus);
+    if (event.newStatus == OrderStatus::Shipped && order->getDelivery()) {
+        text += ", доставка: " + order->getDelivery()->getName();
     }
      if (event.newStatus == OrderStatus::Paid) {
          turnover_ += order->getTotalPrice();

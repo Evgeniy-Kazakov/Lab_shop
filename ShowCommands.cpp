@@ -32,6 +32,8 @@ std::string HelpCommand::execute() {
            "  confirm payment <id>                           - подтвердить оплату\n"
            "  ship order <id>                                - отправить заказ\n"
            "  show products | show orders | show statistics | show settings\n"
+           "  set_logger <console|file|null> [<fileName>]    - выбрать логгер\n"
+           "  set_format <text|json|csv>                     - выбрать формат логов\n"
            "  help                                           - этот список\n"
            "  exit                                           - выход";
 }

@@ -5,6 +5,7 @@
 #include "Order.h"
 #include "OrderEvent.h"
 #include <set>
+#include "Log/ILogger.h"
 
 class OrderManager : public IObserver {
     std::vector<std::shared_ptr<Order>> orders_;
@@ -13,8 +14,9 @@ class OrderManager : public IObserver {
     int maxOrders_;
     int activeOrders_;
     bool hasPaidOrders(const std::string& customer) const;
+    std::shared_ptr<ILogger> logger_;
 public:
-    explicit OrderManager(int maxOrders);
+    OrderManager(int maxOrders, std::shared_ptr<ILogger> logger);
     ~OrderManager() override;
 
     OrderManager(const OrderManager&) = delete;

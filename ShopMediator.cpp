@@ -3,11 +3,17 @@
 #include <stdexcept>
 #include "Operators.h"
 #include "StringUtils.h"
+#include <utility>
+#include <sstream>
 
 ShopMediator::ShopMediator(WarehouseManager& warehouses, OrderManager& orderManager,
-                           PaymentSystem& paymentSystem, DeliveryService& deliveryService)
+    PaymentSystem& paymentSystem, DeliveryService& deliveryService,std::shared_ptr<ILogger> logger)
     : warehouses_(warehouses), orderManager_(orderManager), paymentSystem_(paymentSystem),
-      deliveryService_(deliveryService) {}
+      deliveryService_(deliveryService), logger_(std::move(logger)) {
+    if (!logger_) {
+        throw std::invalid_argument("Логгер не задан");
+    }
+}
 
 std::shared_ptr<Order> ShopMediator::getOrder(int orderId) const {
     std::shared_ptr<Order> order = orderManager_.findOrder(orderId);
@@ -89,6 +95,9 @@ std::shared_ptr<Order> ShopMediator::createOrder(const std::string& customer, co
         FreeDeliveryDiscount freeDelivery;
         *order + freeDelivery;
     }
+    std::ostringstream text;
+    text << "Создан заказ:\n" << *order;
+    logger_->log(LogEvent(LogLevel::Info, "ORDER", trimEnd(text.str())));
     return order;
 }
 

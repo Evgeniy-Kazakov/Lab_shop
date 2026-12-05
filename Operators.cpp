@@ -31,5 +31,16 @@ std::ostream& operator<<(std::ostream& os, const Order& order) {
     }
     os << "Итого: " << order.getTotalPrice() << std::endl;
     return os;
+}
 
+std::ostream& operator<<(std::ostream& os, const Product& product) {
+    os << "№" << product.getId() << " " << product.getName()
+       << " | цена: " << product.getPrice().getValue()
+       << " | остаток: " << product.getQuantity().getValue();
+    return os;
+}
+
+std::ostream& operator<<(std::ostream& os, const Warehouse& warehouse) {
+    os << "Товаров " << warehouse.getCurrentSize() << " из " << warehouse.getMaxSize();
+    return os;
 }

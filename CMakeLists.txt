@@ -57,4 +57,20 @@ add_executable(Lab_shop main.cpp
         OrderHandlers.cpp
         OrderHandlers.h
         ShowHandlers.cpp
-        ShowHandlers.h)
+        ShowHandlers.h
+        Log/LogEvent.cpp
+        Log/LogEvent.h
+        Log/ILogFormatter.h
+        Log/LogFormatters.cpp
+        Log/LogFormatters.h
+        Log/ILogger.h
+        Log/Loggers.cpp
+        Log/Loggers.h
+        Log/LoggingProxy.cpp
+        Log/LoggingProxy.h
+        Log/ErrorHandler.cpp
+        Log/ErrorHandler.h
+        Log/LoggingCommands.cpp
+        Log/LoggingCommands.h
+        Log/LoggingHandlers.cpp
+        Log/LoggingHandlers.h)

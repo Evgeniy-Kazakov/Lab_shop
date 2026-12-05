@@ -12,8 +12,12 @@
 #include "ShopMediator.h"
 #include "ShopProductFactory.h"
 #include "WarehouseManager.h"
+#include "Log/ErrorHandler.h"
+#include "Log/LoggingProxy.h"
 
 class ShopFacade {
+    std::shared_ptr<LoggingProxy> logger_;
+    ErrorHandler errorHandler_;
     WarehouseManager warehouses_;
     OrderManager orderManager_;
     PaymentSystem paymentSystem_;
@@ -45,6 +49,10 @@ public:
     std::string listProducts() const;
     std::string listOrders() const;
     std::string getSettings() const;
+
+    void setLogger(const std::string& type, const std::string& fileName);
+    void setFormat(const std::string& type);
+    std::string getLoggingDescription() const;
 
     void executeCommand(std::unique_ptr<Command> command);
     bool processInput(const std::string& input);
